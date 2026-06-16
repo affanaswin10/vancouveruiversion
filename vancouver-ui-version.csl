@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US" page-range-format="minimal">
+  <info>
+    <title>Vancouver UI Version</title>
+    <id>http://www.zotero.org/styles/vancouver-clean-no-doi-fixed-hanging</id>
+    <link href="http://www.zotero.org/styles/vancouver-clean-no-doi-fixed-hanging" rel="self"/>
+    <link href="https://www.nlm.nih.gov/bsd/uniform_requirements.html" rel="documentation"/>
+    <author>
+      <name>Custom Fixed</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <summary>Clean Vancouver: no DOI/URL, no issue, single period et al, stripped journal periods, hyphen page range, hanging indent</summary>
+    <updated>2026-06-16T00:00:00+00:00</updated>
+  </info>
+  <!-- Override: "et al" tanpa titik (titik ditambah oleh macro author), tanda hubung halaman pakai "-" -->
+  <locale xml:lang="en">
+    <terms>
+      <term name="et-al">et al</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+  <!-- AUTHOR: "Vivas AJ" (nama belakang + inisial tanpa titik), >6 penulis pakai et al. -->
+  <macro name="author">
+    <names variable="author" delimiter=", ">
+      <name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", "/>
+      <et-al/>
+    </names>
+    <text value=". "/>
+  </macro>
+  <!-- TITLE -->
+  <macro name="title">
+    <text variable="title" suffix=". "/>
+  </macro>
+  <!-- JOURNAL: singkatan tanpa italic, titik di tengah dibuang, diakhiri titik -->
+  <macro name="journal">
+    <text variable="container-title" form="short" strip-periods="true" suffix=". "/>
+  </macro>
+  <!-- YEAR -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <!-- CITATION -->
+  <citation collapse="citation-number">
+    <layout vertical-align="sup" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <!-- BIBLIOGRAPHY -->
+  <bibliography et-al-min="7" et-al-use-first="6" hanging-indent="true">
+    <layout suffix=".">
+      <!-- Nomor -->
+      <text variable="citation-number" suffix=". "/>
+      <!-- Author -->
+      <text macro="author"/>
+      <!-- Title -->
+      <text macro="title"/>
+      <!-- Journal. Year;Volume:Page  (tanpa issue; tidak ada titik dua/semicolon menggantung) -->
+      <text macro="journal"/>
+      <group delimiter=";">
+        <text macro="year"/>
+        <group>
+          <text variable="volume"/>
+          <text variable="page" prefix=":"/>
+        </group>
+      </group>
+    </layout>
+  </bibliography>
+</style>
